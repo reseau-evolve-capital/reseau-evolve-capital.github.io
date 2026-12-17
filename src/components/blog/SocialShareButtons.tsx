@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { 
   FaLinkedinIn, 
   FaTwitter, 
@@ -16,6 +16,13 @@ interface SocialShareButtonsProps {
 
 export default function SocialShareButtons({ url, title, locale }: SocialShareButtonsProps) {
   const [copySuccess, setCopySuccess] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  // L'article est rendu côté client : le navigateur a déjà cherché l'ancre, sans la trouver.
+  useEffect(() => {
+    if (window.location.hash === '#partager') rootRef.current?.scrollIntoView();
+  }, []);
+
   // Ensure the URL is absolute
   const absoluteUrl = url.startsWith('http') ? url : `${process.env.NEXT_PUBLIC_SITE_URL || 'https://reseauevolvecapital.com'}${url}`;
   
@@ -53,7 +60,7 @@ export default function SocialShareButtons({ url, title, locale }: SocialShareBu
   
   return (
     // Cible du lien « Copier le lien » de la newsletter.
-    <div id="partager" className="my-8 scroll-mt-24 border-t border-b border-gray-200 py-6">
+    <div ref={rootRef} id="partager" className="my-8 scroll-mt-24 border-t border-b border-gray-200 py-6">
       <p className="mb-4 text-sm font-medium text-gray-700">{shareText}</p>
       <div className="flex flex-wrap items-center gap-3">
         {/* LinkedIn */}
