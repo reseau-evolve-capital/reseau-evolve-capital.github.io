@@ -3,6 +3,7 @@ import { Article, getStrapiMediaUrl } from '@/lib/api'
 import BlockRenderer from '@/components/editorial/BlockRenderer'
 import { estimateReadingTime } from '@/components/editorial/readingTime'
 import { formatDate } from '@/lib/utils'
+import ApplyCallout from '@/components/blog/ApplyCallout'
 import SocialShareButtons from '@/components/blog/SocialShareButtons'
 import AuthorBio from '@/components/blog/AuthorBio'
 
@@ -112,8 +113,10 @@ export default function EditorialArticleContent({ article, locale }: EditorialAr
         <BlockRenderer corps={article.corps} locale={locale} />
       </div>
 
-      {/* Pied : partage + à propos de l'auteur */}
+      {/* Pied : candidature + partage + à propos de l'auteur */}
       <div className="mx-auto max-w-3xl">
+        <ApplyCallout slug={article.slug} locale={locale} />
+
         {/* Partage (SEO / diffusion réseaux) */}
         <SocialShareButtons
           url={`/${locale}/blog/${article.slug}`}

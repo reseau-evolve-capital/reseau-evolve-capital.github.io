@@ -2,6 +2,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Article, getStrapiMediaUrl } from '@/lib/api';
 import BlocksRenderer from '@/components/blog/BlocksRenderer';
+import ApplyCallout from '@/components/blog/ApplyCallout';
 import SocialShareButtons from '@/components/blog/SocialShareButtons';
 import AuthorBio from '@/components/blog/AuthorBio';
 import { formatDate } from '@/lib/utils';
@@ -149,6 +150,8 @@ export default function BlogArticleContent({
       <div className="prose prose-lg mx-auto max-w-3xl">
         <BlocksRenderer content={article.content} />
         
+        <ApplyCallout slug={article.slug} locale={locale} />
+
         {/* Social Share Buttons */}
         <SocialShareButtons 
           url={articleUrl}
