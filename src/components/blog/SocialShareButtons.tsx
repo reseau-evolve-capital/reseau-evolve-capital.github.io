@@ -52,7 +52,8 @@ export default function SocialShareButtons({ url, title, locale }: SocialShareBu
   const copiedText = locale === 'en' ? 'Copied!' : 'Copié !';
   
   return (
-    <div className="my-8 border-t border-b border-gray-200 py-6">
+    // Cible du lien « Copier le lien » de la newsletter.
+    <div id="partager" className="my-8 scroll-mt-24 border-t border-b border-gray-200 py-6">
       <p className="mb-4 text-sm font-medium text-gray-700">{shareText}</p>
       <div className="flex flex-wrap items-center gap-3">
         {/* LinkedIn */}
