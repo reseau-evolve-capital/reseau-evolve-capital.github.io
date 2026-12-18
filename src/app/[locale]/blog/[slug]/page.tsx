@@ -90,6 +90,8 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     title,
     description,
     openGraph: {
+      // og:url explicite : cet openGraph remplace celui du layout (Meta le signale manquant sinon).
+      url: alternates.canonical,
       title,
       description,
       type: 'article',

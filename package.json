@@ -10,7 +10,7 @@
   "scripts": {
     "dev": "next dev",
     "prebuild": "rm -rf .next/cache/fetch-cache",
-    "build": "next build",
+    "build": "next build && node scripts/localize-og-images.mjs",
     "start": "next start",
     "lint": "next lint",
     "typecheck": "tsc --noEmit",

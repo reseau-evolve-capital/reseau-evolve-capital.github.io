@@ -1,6 +1,7 @@
 import type { Locale } from './content-types'
 
-export const SITE_URL = 'https://www.reseauevolvecapital.com'
+// Domaine reel de GitHub Pages : www redirige (301) vers lui, un canonical en www renvoyait les robots dans une boucle.
+export const SITE_URL = 'https://reseauevolvecapital.com'
 
 export const SEO_KEYWORDS = [
   'comment investir en bourse',
