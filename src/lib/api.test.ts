@@ -93,6 +93,16 @@ describe('getStrapiOgImage', () => {
     })
   })
 
+  it('reprend le type du dérivé (une couverture PNG reste image/png)', () => {
+    const media = {
+      url: '/uploads/couverture.png',
+      mime: 'image/png',
+      formats: { large: { ...fmt('/uploads/large_couverture.png', 1000, 563), mime: 'image/png' } },
+    } as unknown as StrapiMedia
+
+    expect(getStrapiOgImage(media)?.type).toBe('image/png')
+  })
+
   it('renvoie null pour un média absent', () => {
     expect(getStrapiOgImage(null)).toBeNull()
     expect(getStrapiOgImage(undefined)).toBeNull()

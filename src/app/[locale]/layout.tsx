@@ -53,7 +53,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
         {
           // Original Strapi, pas un dérivé redimensionné ; dimensions du média (le repli fait 1200x630).
           url: getStrapiMediaUrl(defaultSeo?.ogImage) || '/brand/opengraph.jpg',
-          type: 'image/jpeg',
+          type: defaultSeo?.ogImage?.mime ?? 'image/jpeg',
           width: defaultSeo?.ogImage ? defaultSeo.ogImage.width ?? undefined : 1200,
           height: defaultSeo?.ogImage ? defaultSeo.ogImage.height ?? undefined : 630,
         },

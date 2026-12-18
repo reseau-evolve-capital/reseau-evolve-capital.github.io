@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     description: seo?.metaDescription ?? global[locale].siteDescription ?? undefined,
     alternates: { languages: Object.fromEntries(pageExistsIn(pages, key).map((l) => [l, `/${l}/${path}`])) },
     // Cle absente (pas `undefined`) sinon Next efface l'openGraph du layout.
-    ...(og ? { openGraph: { images: [{ url: og, type: 'image/jpeg', width: ogImage?.width ?? undefined, height: ogImage?.height ?? undefined }] } } : {}),
+    ...(og ? { openGraph: { images: [{ url: og, type: ogImage?.mime ?? 'image/jpeg', width: ogImage?.width ?? undefined, height: ogImage?.height ?? undefined }] } } : {}),
   }
 }
 

@@ -58,7 +58,8 @@ export interface StrapiMediaRef {
   alternativeText?: string | null
   width?: number | null
   height?: number | null
-  formats?: Record<string, { url: string; width: number; height: number }> | null
+  mime?: string | null
+  formats?: Record<string, { url: string; width: number; height: number; mime?: string }> | null
 }
 
 /** Bloc de texte riche Strapi (champ `blocks`). Structure opaque côté contrat. */
@@ -393,7 +394,7 @@ export function getStrapiOgImage(
   // Ordre de préférence : large → medium → small → original.
   // `formats` peut être absent (StrapiMediaRef) ou partiellement rempli.
   const formats = media.formats as
-    | Record<string, { url?: string; width?: number; height?: number } | undefined>
+    | Record<string, { url?: string; width?: number; height?: number; mime?: string } | undefined>
     | undefined
     | null
   for (const key of ['large', 'medium', 'small'] as const) {
@@ -403,7 +404,8 @@ export function getStrapiOgImage(
         url: toAbsolute(fmt.url),
         width: fmt.width,
         height: fmt.height,
-        type: 'image/jpeg', // les dérivés Strapi sont des JPEG
+        // Un dérivé garde le format de l'original (PNG reste PNG) ; un type faux fait ignorer l'aperçu (WhatsApp).
+        type: fmt.mime ?? media.mime ?? 'image/jpeg',
       }
     }
   }
@@ -415,7 +417,7 @@ export function getStrapiOgImage(
     url: toAbsolute(media.url),
     width,
     height,
-    type: 'image/jpeg',
+    type: media.mime ?? 'image/jpeg',
   }
 }
 
