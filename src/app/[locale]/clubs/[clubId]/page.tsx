@@ -2,7 +2,7 @@ import type { Metadata } from 'next';
 import { notFound } from 'next/navigation';
 import { getClub } from '@/lib/content';
 import type { Locale } from '@/lib/content-types';
-import { imageUrl } from '@/lib/media';
+import { getStrapiOgImage } from '@/lib/api';
 import { loadSiteContent } from '@/lib/site-content';
 import { locales } from '@/lib/site';
 import { ClubPresentation } from '@/components/clubs/ClubPresentation';
@@ -27,15 +27,17 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     const { locale, clubId } = await params;
     const club = await getClub(clubId, locale);
     if (!club) return {};
-    const image = imageUrl(club.image);
+    // Dimensions et type : sans eux WhatsApp peut ignorer la miniature.
+    const image = getStrapiOgImage(club.image);
 
     return {
         title: club.seo?.metaTitle ?? club.name,
         description: club.seo?.metaDescription ?? club.shortDescription ?? undefined,
         openGraph: {
+            url: `/${locale}/clubs/${clubId}`,
             title: club.name,
             description: club.shortDescription ?? undefined,
-            images: image ? [{ url: image }] : [],
+            images: image ? [image] : [],
         },
     };
 }

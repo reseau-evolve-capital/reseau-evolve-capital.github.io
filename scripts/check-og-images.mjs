@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Vérifie l'og:image de CHAQUE article du blog (RT-07).
+// Vérifie l'og:image de CHAQUE page générée : articles, accueil, pages, clubs, blog (RT-07).
 //
 // Pourquoi : WhatsApp (crawler strict) rejette une og:image > ~300 KB ou sans
 // balises de dimensions → aucune preview. Ce script garde-fou s'exécute APRÈS
@@ -33,20 +33,8 @@ export function readMeta(html, property) {
   return html.match(a)?.[1] ?? html.match(b)?.[1] ?? null
 }
 
-/**
- * Vrai uniquement pour une page d'ARTICLE `…/blog/<slug>/index.html`.
- * Exclut la liste `…/blog/index.html` et les catégories `…/blog/category/<id>/index.html`,
- * qui partagent l'og PAR DÉFAUT du site (concern de branding distinct, hors RT-07).
- */
-function isArticlePath(p) {
-  const i = p.lastIndexOf(`${'/blog/'}`)
-  if (i === -1) return false
-  const segs = p.slice(i + '/blog/'.length).split('/')
-  return segs.length === 2 && segs[0] !== 'category' && segs[1] === 'index.html'
-}
-
-/** Liste récursivement les pages d'ARTICLE de blog (cf. isArticlePath). */
-async function findBlogHtml(dir) {
+/** Liste récursivement les pages `index.html` du build. */
+async function findPagesHtml(dir) {
   const out = []
   async function walk(d) {
     let entries
@@ -58,7 +46,7 @@ async function findBlogHtml(dir) {
     for (const e of entries) {
       const p = join(d, e.name)
       if (e.isDirectory()) await walk(p)
-      else if (e.isFile() && e.name === 'index.html' && isArticlePath(p)) out.push(p)
+      else if (e.isFile() && e.name === 'index.html') out.push(p)
     }
   }
   await walk(dir)
@@ -68,7 +56,7 @@ async function findBlogHtml(dir) {
 async function checkOne(file) {
   const html = await readFile(file, 'utf8')
   const ogImage = readMeta(html, 'og:image') ?? readMeta(html, 'og:image:url')
-  // Article sans og:image (ne devrait pas arriver : resolveBlogOgImage pose toujours un fallback) → on ignore.
+  // Page sans og:image (redirection, page technique) → on ignore.
   if (!ogImage) return { file, skipped: true }
 
   const errors = []
@@ -115,7 +103,7 @@ async function checkOne(file) {
   return { file, ogImage, width, height, type, errors }
 }
 
-const files = await findBlogHtml(OG_DIR)
+const files = await findPagesHtml(OG_DIR)
 if (files.length === 0) {
   console.error(`❌ Aucun index.html sous "${OG_DIR}". Lance d'abord \`make export\` (Strapi up).`)
   process.exit(1)
@@ -129,5 +117,5 @@ for (const r of checked) {
   if (r.errors.length) console.error(`❌ ${r.file}\n   ${r.errors.join('\n   ')}`)
   else console.log(`✅ ${r.file} — ${r.width}×${r.height} ${r.type}`)
 }
-console.log(`\n${checked.length} article(s) avec og:image · ${failed.length} en échec · ${results.length - checked.length} page(s) sans og:image ignorée(s)`)
+console.log(`\n${checked.length} page(s) avec og:image · ${failed.length} en échec · ${results.length - checked.length} page(s) sans og:image ignorée(s)`)
 process.exit(failed.length > 0 ? 1 : 0)
