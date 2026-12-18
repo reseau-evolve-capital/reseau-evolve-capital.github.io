@@ -45,8 +45,10 @@ export const Navigation = ({ siteName, navigation }: NavigationProps) => {
         if (!isPrefixRoute) {
             const alternateUrls = readAlternateUrls();
             if (alternateUrls[newLocale]) return router.push(alternateUrls[newLocale]);
+            // Article non traduit : liste du blog dans cette langue.
+            if (isBlogArticlePage) return router.push(`/${newLocale}/blog/`);
             // Page Strapi absente dans l'autre langue : accueil de cette langue.
-            if (!isBlogArticlePage && Object.keys(alternateUrls).length > 0) return router.push(`/${newLocale}/`);
+            if (Object.keys(alternateUrls).length > 0) return router.push(`/${newLocale}/`);
         }
         const pathWithoutLocale = pathname.replace(/^\/[^\/]+/, '');
         router.push(`/${newLocale}${pathWithoutLocale || '/'}`);

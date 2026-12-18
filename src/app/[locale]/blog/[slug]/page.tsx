@@ -59,8 +59,9 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
   // fetché, PAS des params de route : `[locale]/blog/[slug]` n'a pas de segment
   // documentId, donc `params.documentId` était `undefined` → l'alternate pointait
   // sur le premier article de l'autre locale (mauvais article au switch de langue).
+  const otherLocale = locale === 'fr' ? 'en' : 'fr'
   const alternateArticle = article.documentId
-    ? await getArticleOfLocaleAndDocumentId(article.documentId, locale === 'fr' ? 'en' : 'fr')
+    ? await getArticleOfLocaleAndDocumentId(article.documentId, otherLocale)
     : null
 
   const alternates = {
@@ -69,9 +70,10 @@ export async function generateMetadata({ params }: ArticlePageProps): Promise<Me
     // → les crawlers sociaux (WhatsApp/Facebook) suivent le canonical, tombent sur
     // le 404 et retombent sur l'og générique du site (RT-07).
     canonical: `/${locale}/blog/${slug}`,
+    // Une langue sans traduction n'est pas annoncée : `/en/blog/` (la liste) n'est pas la traduction.
     languages: {
-      fr: `/fr/blog/${locale === 'fr' ? slug : alternateArticle?.slug || ''}`,
-      en: `/en/blog/${locale === 'en' ? slug : alternateArticle?.slug || ''}`,
+      [locale]: `/${locale}/blog/${slug}`,
+      ...(alternateArticle?.slug && { [otherLocale]: `/${otherLocale}/blog/${alternateArticle.slug}` }),
     },
   }
 
