@@ -9,6 +9,7 @@
     }
   },
   "enabledPlugins": {
+    "pr-visuals@omniventus-workshop": true,
     "performance-guardian@omniventus-workshop": true
   }
 }

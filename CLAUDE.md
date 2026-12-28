@@ -31,6 +31,10 @@ make deploy
 
 **GitHub Pages** : source = **GitHub Actions** (`deploy-vitrine.yml`). Le deploy manuel `gh-pages` reste en secours.
 
+## Pull requests
+
+- Avant d'ouvrir ou de mettre à jour une PR qui change un comportement, utiliser le skill `pr-visuals` pour ajouter sa section `## Screens`. PR de doc seule : exemptée.
+
 ## Performance Guardian
 
 Config routine Claude : **`.claude/perf-guardian.config.json`** (seuils Lighthouse, chemins autorisés, build Strapi distant). Plugin `performance-guardian@omniventus-workshop` dans les settings Claude du repo.
